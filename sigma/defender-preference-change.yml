@@ -1,0 +1,17 @@
+title: Defender Preference Change Process
+id: 4ce89d13-5841-43a8-b2b6-76defa0d6d3b
+status: experimental
+description: Identifies process command-line evidence for analyst review; not proof of successful or malicious activity.
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains|all: ['Set-MpPreference', 'DisableRealtimeMonitoring']
+    condition: selection
+falsepositives:
+    - Authorized administration and lab activity
+level: high
+tags:
+    - attack.t1562.001

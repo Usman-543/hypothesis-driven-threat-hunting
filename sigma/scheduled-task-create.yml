@@ -1,0 +1,17 @@
+title: Scheduled Task Creation Process
+id: b4fe8202-328f-4ca8-94fb-54f0af47f80b
+status: experimental
+description: Identifies process command-line evidence for analyst review; not proof of successful or malicious activity.
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: ['/create']
+    condition: selection
+falsepositives:
+    - Authorized administration and lab activity
+level: medium
+tags:
+    - attack.t1053.005
